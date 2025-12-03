@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href = "style.css" rel = "stylesheet" type = "text/css"/>
+        <link href = "favicon.ico" rel = "icon" type = "image/x-icon"/>
+
+        <title>Wireworld</title>
+        
+        <script src = "primes.js"></script>
+        <script src = "classes.js"></script>
+        <script defer src = "script.js"></script>
+        <!--<script defer src = "benchmark.js"></script>-->
+    </head>
+    <body>
+
+        <div id = "interactionWindow"></div>
+        <canvas id = "canvas"></canvas>
+
+        <div id = "top_menu">
+            <div id = "top_menu_player"> <!--Contains top_menu portion of the actual player-->
+                <button onclick = "backToEditor();" class = "fullRadius">Back to Editor</button>
+                <button onclick = "togglePlay();" class = "leftRadius">Play/Pause</button>
+                <button onclick = "step();" class = "rightRadius">Step</button>
+                Step size:
+                <input id = "stepSize" type = "number" min = 1 max = 100>
+
+                <div id = "interval_time_div">
+                    Slow
+                    <input id = "interval_time" type = "range" min = 0 max = 1000 step = 100 value = 1000>
+                    Fast
+                </div>
+
+                <div id = "info">
+                    <button onclick = "help();" class = "fullRadius">Help</button>
+                </div>
+            </div>
+
+            <div id = "top_menu_editor">
+                <button onclick = "backToPlayer();" class = "fullRadius">Back to Player</button>
+            </div>
+        </div>
+        <div id = "bottom_menu">
+            <div id = "bottom_menu_player">
+                Generation <span id = "generations">0</span>
+                <div id = "settings">
+                    <button onclick = "saveImage();" class = "leftRadius">Save as image</button>
+                    <button onclick = "saveCompressedMapText();">Save as text</button>
+                    <label for = "text_file"><button class = "rightRadius" onclick = "this.parentNode.click();">Load from text</button></label>
+                    <input id = "text_file" type = "file" style = "display: none" accept = ".txt,.text">
+                    <button onclick = "showKeyBinds();" class = "fullRadius">Show key binds</button>
+                </div>
+            </div>
+
+            <div id = "bottom_menu_editor">
+                <input id = "editor_grab" type = "radio" name = "active">
+                <input id = "editor_wire" type = "radio" name = "active">
+                <input id = "editor_electron" type = "radio" name = "active">
+            </div>
+        </div>
+
+        <div id = "keyBinds_menu" class = "menu">
+            <button onclick = "this.parentNode.style.display = 'none';" class = "close">X</button>
+            <h1>Currently set key binds:</h1>
+            <table id = "keyBinds_table"></table>
+            <i>Currently, key binds cannot be set.</i>
+        </div>
+
+        <div id = "help_menu" class = "menu">
+            <button onclick = "this.parentNode.style.display = 'none';" class = "close">X</button>
+            <h1>Explanation of different settings:</h1>
+            <table>
+                <tr>
+                    <td>Play/Pause</td>
+                    <td>Toggles playing or pausing</td>
+                </tr>
+                <tr>
+                    <td>Step</td>
+                    <td>Runs a single generation</td>
+                </tr>
+                <tr>
+                    <td>Step size</td>
+                    <td>Amount of generations run every period of time</td>
+                </tr>
+                <tr>
+                    <td>Save as image</td>
+                    <td>Saves the current state into an image</td>
+                </tr>
+                <tr>
+                    <td>Save as text</td>
+                    <td>Saves the current state into text</td>
+                </tr>
+                <tr>
+                    <td>Load from text</td>
+                    <td>Loads a stored state from text</td>
+                </tr>
+                <tr>
+                    <td>Show key binds</td>
+                    <td>Shows key binds</td>
+                </tr>
+            </table>
+            <i>A high step size is not necessarily ideal as it may have a negative affect on performance.</i>
+        </div>
+
+        <div id = "localStorage_menu" class = "menu">
+            <button onclick = "this.parentNode.style.display = 'none';" class = "close">X</button>
+            <h1>Local Storage:</h1>
+            <button onclick = "clearLocalStorage();" class = "leftRadius">Delete stored simulation</button>
+            <button onclick = "saveLocalStorage();" class = "rightRadius">Save simulation into local storage</button><br />
+            <i>Currently, local storage is only used to save the current state of the simulation, and then automatically load it back when the user returns.</i>
+            <i>Local storage is saved locally, and can easily be removed (similarly to cookies), so treat it as a temporary storage.</i>
+        </div>
+
+    </body>
+</html>
